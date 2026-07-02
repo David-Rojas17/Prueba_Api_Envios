@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kargoru - Registro de Envíos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Kargoru - Registro de Envíos</h1>
+  </header>
+
+  <main>
+    <!-- Formulario para registrar un nuevo envío -->
+    <section class="card">
+      <h2>Registrar nuevo envío</h2>
+      <form id="form-envio">
+        <label for="origen">Origen</label>
+        <input type="text" id="origen" required />
+
+        <label for="destino">Destino</label>
+        <input type="text" id="destino" required />
+
+        <label for="remitente">Remitente</label>
+        <input type="text" id="remitente" required />
+
+        <label for="destinatario">Destinatario</label>
+        <input type="text" id="destinatario" required />
+
+        <label for="peso_kg">Peso (kg)</label>
+        <input type="number" id="peso_kg" step="0.01" min="0.01" required />
+
+        <label for="descripcion">Descripción (opcional)</label>
+        <textarea id="descripcion"></textarea>
+
+        <button type="submit">Registrar envío</button>
+      </form>
+      <p id="mensaje-form"></p>
+    </section>
+
+    <!-- Listado de envíos -->
+    <section class="card">
+      <h2>Envíos registrados</h2>
+      <button id="btn-refrescar">Actualizar listado</button>
+      <table id="tabla-envios">
+        <thead>
+          <tr>
+            <th>Origen</th>
+            <th>Destino</th>
+            <th>Estado</th>
+            <th>Fecha creación</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tabla-envios-body">
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Detalle del envío seleccionado -->
+    <section class="card" id="seccion-detalle" style="display:none;">
+      <h2>Detalle del envío</h2>
+      <div id="detalle-envio"></div>
+
+      <h3>Cambiar estado</h3>
+      <select id="select-estado">
+        <option value="Pendiente">Pendiente</option>
+        <option value="En tránsito">En tránsito</option>
+        <option value="Entregado">Entregado</option>
+        <option value="Cancelado">Cancelado</option>
+      </select>
+      <button id="btn-cambiar-estado">Guardar estado</button>
+      <p id="mensaje-detalle"></p>
+
+      <button id="btn-cerrar-detalle">Cerrar</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

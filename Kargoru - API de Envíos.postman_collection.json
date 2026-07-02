@@ -1,0 +1,137 @@
+{
+  "info": {
+    "_postman_id": "f2260b64-bcb4-4b55-a00e-7296c12ecaea",
+    "name": "Kargoru - API de Envíos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50805808",
+    "_collection_link": "https://go.postman.co/collection/50805808-f2260b64-bcb4-4b55-a00e-7296c12ecaea?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Crear envío",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origen\": \"Bogotá\",\n  \"destino\": \"Medellín\",\n  \"remitente\": \"Juan Pérez\",\n  \"destinatario\": \"María Gómez\",\n  \"peso_kg\": 5.5,\n  \"descripcion\": \"Caja con documentos\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/shipments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "shipments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar envíos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/shipments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "shipments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver detalle de un envío",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/shipments/{{shipment_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "shipments",
+            "{{shipment_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar envío",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"En tránsito\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/shipments/{{shipment_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "shipments",
+            "{{shipment_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar envío",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/shipments/{{shipment_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "shipments",
+            "{{shipment_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "shipment_id",
+      "value": ""
+    }
+  ]
+}
